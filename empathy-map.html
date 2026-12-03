@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電梯承辦人同理心地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9edf2; --slide:#ffffff; --ink:#18212d; --muted:#5b6878; --line:#d9e0e8;
+  --brand:#1f4e79; --brand-soft:#e7eef6;
+  --see:#2f6fb0; --hear:#7a4fb0; --do:#2d8a5f; --feel:#c2752a; --pain:#c0392b; --gain:#1f7f8a;
+  --tbv-bg:#fff4d6; --tbv-ink:#8a5a00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131a; --slide:#161d27; --ink:#e7edf4; --muted:#9aa7b6; --line:#2a3442;
+    --brand:#7fb0e0; --brand-soft:#1c2836;
+    --tbv-bg:#3a2f12; --tbv-ink:#f2c86b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131a; --slide:#161d27; --ink:#e7edf4; --muted:#9aa7b6; --line:#2a3442;
+  --brand:#7fb0e0; --brand-soft:#1c2836;
+  --tbv-bg:#3a2f12; --tbv-ink:#f2c86b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{width:1600px;height:900px;transform-origin:center center;flex:none}
+.slide{width:1600px;height:900px;background:var(--slide);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.12);padding:34px 40px 30px;display:grid;grid-template-rows:auto auto 1fr auto;gap:16px}
+header{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--brand);padding-bottom:12px}
+header h1{font-size:34px;font-weight:900;letter-spacing:.02em}
+header h1 small{font-size:18px;font-weight:500;color:var(--muted);margin-left:14px}
+.legend{font-size:14px;color:var(--muted);display:flex;gap:14px;align-items:center}
+.tbv{display:inline-block;background:var(--tbv-bg);color:var(--tbv-ink);font-size:12px;font-weight:700;padding:1px 7px;border-radius:999px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+.persona{display:grid;grid-template-columns:120px 1fr 1fr 1fr;gap:14px;background:var(--brand-soft);border-radius:14px;padding:14px 18px;align-items:center}
+.avatar{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--brand);font-weight:700;font-size:15px}
+.avatar svg{width:64px;height:64px}
+.persona .p{font-size:15.5px;line-height:1.55}
+.persona .p b{display:block;color:var(--brand);font-size:13px;letter-spacing:.1em;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.card{border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;min-height:0}
+.card h2{font-size:20px;font-weight:900;color:var(--c);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.card h2 span{font-size:13px;color:var(--muted);font-weight:500}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.card li{font-size:16.5px;line-height:1.5;padding-left:16px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.needs{display:grid;grid-template-columns:150px repeat(3,1fr);gap:12px;align-items:stretch}
+.needs .lbl{background:var(--brand);color:var(--slide);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:18px;line-height:1.35}
+.need{border:2px solid var(--brand);border-radius:12px;padding:9px 14px;display:flex;gap:12px;align-items:center}
+.need .n{font-size:34px;font-weight:900;color:var(--brand);line-height:1}
+.need b{font-size:16px;display:block}
+.need p{font-size:13.5px;color:var(--muted);line-height:1.45}
+@media print{body{background:#fff}.stage{transform:none!important}.slide{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="slide">
+  <header>
+    <h1>同理心地圖｜電梯專案承辦人<small>專題：AI 智慧專家電梯顧問系統（本頁只談現況，不談解方）</small></h1>
+    <div class="legend"><span class="tbv">待驗證</span> = 推測內容，需要訪談或實地觀察確認</div>
+  </header>
+
+  <section class="persona">
+    <div class="avatar">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="22" r="11"/><path d="M12 58c2-12 10-18 20-18s18 6 20 18"/><path d="M21 15h22" stroke-width="5"/></svg>
+      電梯專案承辦人
+    </div>
+    <p class="p"><b>身分</b>電梯公司專案工程部承辦人，同時負責好幾個新建與汰換案的設計審查、合約對應與現場協調。</p>
+    <p class="p"><b>處境</b>每個案子都有大量合約、圖說、規範與會議紀錄，散在共用槽、個人電腦和信件裡，格式包括 PDF、PPT、Word、Excel、圖片和 CAD。</p>
+    <p class="p"><b>想完成的事</b>業主或工地一追問，就能很快查到「當初合約怎麼寫」和「以前類似問題怎麼解決」，讓案子準時交出去、不出錯。</p>
+  </section>
+
+  <section class="grid">
+    <div class="card" style="--c:var(--see)">
+      <h2>看到<span>SEE</span></h2>
+      <ul>
+        <li>「共用槽裡同一個案子有『合約_final』『合約_final2』『合約_最終版_改』，我分不出哪份才是用印版。」</li>
+        <li>打開專案資料夾，裡面有幾百個 PDF、掃描檔、CAD 圖和 Excel，檔名沒有統一規則。</li>
+        <li>現場照片存在手機和 LINE 群組裡，跟文件對不起來。<span class="tbv">待驗證</span></li>
+        <li>前輩處理問題的經驗多半寫在個人筆記或舊信件裡，沒有集中保存。</li>
+      </ul>
+    </div>
+    <div class="card" style="--c:var(--hear)">
+      <h2>聽到<span>HEAR</span></h2>
+      <ul>
+        <li>業主：「合約裡不是有寫保固包含這個嗎？你們查一下再回我。」</li>
+        <li>工地主任：「機坑深度跟圖不一樣，今天要給答覆，不然工班要停工。」</li>
+        <li>主管：「這個問題之前別的案子也遇過，你去問老張當時怎麼處理。」</li>
+        <li>同事：「那份檔案我記得放在某個資料夾裡，你自己找找看。」</li>
+      </ul>
+    </div>
+    <div class="card" style="--c:var(--do)">
+      <h2>說與做<span>SAY &amp; DO</span></h2>
+      <ul>
+        <li>一邊講電話一邊在檔案總管打關鍵字，搜不到就一個一個 PDF 打開來翻。</li>
+        <li>在群組問三、四個同事：「誰有這個案子規範書的最新版？」</li>
+        <li>為了確認一個尺寸，同時打開 CAD 圖、合約附件和廠商型錄互相對照。</li>
+        <li>把常用的資料另存一份到自己桌面，下次比較好找。<span class="tbv">待驗證</span></li>
+      </ul>
+    </div>
+    <div class="card" style="--c:var(--feel)">
+      <h2>想法與感受<span>THINK &amp; FEEL</span></h2>
+      <ul>
+        <li>「我知道答案一定在某份文件裡，就是找不到，很挫折。」</li>
+        <li>「萬一我引用的是舊版合約條文，責任會算在我頭上。」</li>
+        <li>「每次都去問資深同事有點不好意思，也怕他離職後就沒人知道了。」</li>
+        <li>工地在等答覆時壓力很大，覺得時間都耗在找資料上。<span class="tbv">待驗證</span></li>
+      </ul>
+    </div>
+    <div class="card" style="--c:var(--pain)">
+      <h2>痛點<span>PAINS</span></h2>
+      <ul>
+        <li>找一條關鍵條文或一張圖面，常常要花 30 分鐘以上。<span class="tbv">待驗證</span></li>
+        <li>版本混亂，沒辦法確定哪一份才是最終有效的版本。</li>
+        <li>掃描 PDF、照片、CAD 圖裡的文字，用一般搜尋找不到。</li>
+        <li>過去的問題和解法沒留下紀錄或到處散落，同樣的錯一再發生。</li>
+      </ul>
+    </div>
+    <div class="card" style="--c:var(--gain)">
+      <h2>期待<span>GAINS</span></h2>
+      <ul>
+        <li>「我想用一句話描述問題，就能找到相關的合約條文和過去案例。」</li>
+        <li>「找到的內容要告訴我出自哪份檔案、第幾頁，我才敢拿去回覆業主。」</li>
+        <li>「在工地現場用手機也能查得到。」<span class="tbv">待驗證</span></li>
+        <li>「以前的問題怎麼處理、誰處理的、結果如何，都能查得到。」</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="needs">
+    <div class="lbl">最在意的<br>三項需求</div>
+    <div class="need"><div class="n">1</div><div><b>快速找到正確資料</b><p>在現場等待答覆的時間內，找到對應的條文、圖面或數據。</p></div></div>
+    <div class="need"><div class="n">2</div><div><b>資料可信、查得到出處</b><p>知道出自哪份檔案、哪個版本，確定是最新有效版。</p></div></div>
+    <div class="need"><div class="n">3</div><div><b>經驗能傳承</b><p>過去的問題與解決方式有留存、找得到，不再只能靠問人。</p></div></div>
+  </section>
+</div>
+</div>
+<script>
+function fit(){const s=Math.min(innerWidth/1640,innerHeight/940);document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
